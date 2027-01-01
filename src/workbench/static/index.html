@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unified Workbench</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Unified Workbench</h1>
+    <p class="tagline">Read-only shell over the shared device inventory — NADI · Jalur · Perch</p>
+    <nav id="tabs">
+      <button class="tab active" data-view="devices">Devices</button>
+      <button class="tab" data-view="reconcile">Reconcile / Drift</button>
+      <button class="tab" data-view="modules">Modules</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="source-banner" class="banner" hidden></div>
+
+    <section id="view-devices" class="view">
+      <div class="filters">
+        <label>Source
+          <select id="f-source">
+            <option value="">all</option>
+            <option value="nadi">nadi</option>
+            <option value="jalur">jalur</option>
+            <option value="perch">perch</option>
+          </select>
+        </label>
+        <label>Vendor
+          <select id="f-vendor">
+            <option value="">all</option>
+            <option>huawei</option><option>h3c</option><option>cisco</option>
+            <option>ruijie</option><option>linux</option><option>mikrotik</option>
+            <option>vyos</option><option>sonic</option><option>huawei_ac</option>
+            <option>h3c_ac</option><option>cisco_wlc</option><option>generic</option>
+          </select>
+        </label>
+        <label>Role
+          <select id="f-role">
+            <option value="">all</option>
+            <option>spine</option><option>leaf</option><option>border</option><option>host</option>
+          </select>
+        </label>
+        <label class="grow">Search
+          <input id="f-q" type="search" placeholder="hostname / ip / note / model …">
+        </label>
+      </div>
+      <div id="device-count" class="count"></div>
+      <table id="device-table">
+        <thead>
+          <tr>
+            <th>Hostname</th><th>IP</th><th>Vendor</th><th>Model</th>
+            <th>Role</th><th>Source</th><th>Source ID</th><th>Updated</th><th>Note</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div id="device-empty" class="empty" hidden>No devices match.</div>
+    </section>
+
+    <section id="view-reconcile" class="view" hidden>
+      <div id="reconcile-summary" class="count"></div>
+      <div id="reconcile-tools"></div>
+    </section>
+
+    <section id="view-modules" class="view" hidden>
+      <div id="module-cards" class="cards"></div>
+      <p class="note">Links open each console in a new tab. The shell does not proxy,
+      store credentials, or write anything back.</p>
+    </section>
+  </main>
+
+  <footer>
+    unified-workbench — read-only. Stage-3 write-back is intentionally out of scope.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
